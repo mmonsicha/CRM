@@ -1,0 +1,126 @@
+:root {
+  color-scheme: light;
+  background: var(--bg-secondary, #f5f8fb);
+  color: var(--text-primary, #1f2937);
+  font-family: "DB HeaventRounded", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top right, color-mix(in srgb, var(--bg-brand-primary, #32a9ff) 12%, transparent), transparent 28%),
+    linear-gradient(180deg, var(--bg-secondary, #f5f8fb) 0%, var(--bg-primary, #ffffff) 100%);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.crm-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.crm-shell__body {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  min-height: 0;
+}
+
+.crm-shell__sidebar {
+  min-height: 100%;
+  border-right: 1px solid var(--border-subtle, #e5e7eb);
+  background: var(--bg-primary, #ffffff);
+}
+
+.crm-shell__content {
+  padding: 24px;
+  min-width: 0;
+}
+
+.crm-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr);
+  gap: 16px;
+}
+
+.crm-grid--stack {
+  display: grid;
+  gap: 16px;
+}
+
+.crm-insight-list {
+  display: grid;
+  gap: 12px;
+}
+
+.crm-insight-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.crm-insight-row__meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.crm-members-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.crm-table-avatar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.crm-table-avatar__meta {
+  display: grid;
+  gap: 2px;
+}
+
+.crm-table-avatar__name {
+  font-weight: 600;
+}
+
+.crm-table-avatar__secondary {
+  color: var(--text-secondary, #6b7280);
+  font-size: var(--text-caption, 14px);
+}
+
+.crm-alert-space {
+  margin-bottom: 16px;
+}
+
+@media (max-width: 1024px) {
+  .crm-grid,
+  .crm-members-summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .crm-shell__body {
+    grid-template-columns: 1fr;
+  }
+
+  .crm-shell__sidebar {
+    display: none;
+  }
+
+  .crm-shell__content {
+    padding: 16px;
+  }
+}
